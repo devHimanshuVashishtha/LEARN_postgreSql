@@ -16,14 +16,15 @@ exports.login = async (req, res) => {
     if (!checkpwd) {
       return res.status(401).json({ message: "Invalid Password" });
     }
-    return res
-      .status(200)
-      .json({
-        message: "Login Successfully",details:{
+    return res.status(200).json({
+      message: "Login Successfully",
+      details: {
+        id: user.id,
         name: user.name,
         email: user.email,
-        phone: user.phone,}
-      });
+        phone: user.phone,
+      },
+    });
   } catch (error) {
     console.log("login error", error);
     res.status(500).json({ message: "server error" });
