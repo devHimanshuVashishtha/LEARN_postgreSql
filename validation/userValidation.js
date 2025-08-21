@@ -1,11 +1,11 @@
 exports.validateEmail = (email) => {
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 };
 
 exports.validatePhone = (phone) => {
-  /^\d{10}$/.test(phone);
+  return /^\d{10}$/.test(phone);
 };
 
 exports.validatePassword = (password) => {
-  typeof password === "string" && password.length >= 6;
+   return typeof password === "string" && password.length >= 6;
 };
